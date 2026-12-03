@@ -1,0 +1,26 @@
+{
+  "products": [
+    { "id": 1, "name": "MacBook Pro 16-inch", "category": "Computers", "price": 2499.99, "stock": 15, "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300&q=80" },
+    { "id": 2, "name": "Dell XPS 15 Laptop", "category": "Computers", "price": 1850.00, "stock": 8, "image": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300&q=80" },
+    { "id": 3, "name": "iPhone 15 Pro Max", "category": "Phones", "price": 1199.00, "stock": 25, "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=300&q=80" },
+    { "id": 4, "name": "Samsung Galaxy S24 Ultra", "category": "Phones", "price": 1299.99, "stock": 18, "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300&q=80" },
+    { "id": 5, "name": "Sony WH-1000XM5 Headphones", "category": "Accessories", "price": 399.99, "stock": 40, "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80" },
+    { "id": 6, "name": "Apple Watch Ultra 2", "category": "Accessories", "price": 799.00, "stock": 5, "image": "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=300&q=80" },
+    { "id": 7, "name": "Logitech MX Master 3S Mouse", "category": "Accessories", "price": 99.99, "stock": 0, "image": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=300&q=80" }
+  ],
+  "customers": [
+    { "id": 1, "name": "Zakaria Ahmed", "email": "zakaria@example.com", "phone": "+1 234 567 890", "totalSpent": 2499.99 },
+    { "id": 2, "name": "Mohamed Ali", "email": "mohamed@example.com", "phone": "+1 987 654 321", "totalSpent": 1299.99 },
+    { "id": 3, "name": "Sumetya Yusuf", "email": "sumetya@example.com", "phone": "+1 555 123 456", "totalSpent": 399.99 },
+    { "id": 4, "name": "Ibrahim Hassan", "email": "ibrahim@example.com", "phone": "+1 444 777 888", "totalSpent": 1850.00 },
+    { "id": 5, "name": "Aisha Omar", "email": "aisha@example.com", "phone": "+1 222 333 444", "totalSpent": 799.00 }
+  ],
+  "orders": [
+    { "id": "ORD-1001", "customer": "Zakaria Ahmed", "date": "2023-10-25", "total": 2499.99, "status": "Delivered" },
+    { "id": "ORD-1002", "customer": "Mohamed Ali", "date": "2023-10-26", "total": 1299.99, "status": "Pending" },
+    { "id": "ORD-1003", "customer": "Sumetya Yusuf", "date": "2023-10-27", "total": 399.99, "status": "Shipped" },
+    { "id": "ORD-1004", "customer": "Ibrahim Hassan", "date": "2023-10-28", "total": 1850.00, "status": "Processing" },
+    { "id": "ORD-1005", "customer": "Aisha Omar", "date": "2023-10-29", "total": 799.00, "status": "Delivered" },
+    { "id": "ORD-1006", "customer": "Zakaria Ahmed", "date": "2023-10-30", "total": 99.99, "status": "Pending" }
+  ]
+}

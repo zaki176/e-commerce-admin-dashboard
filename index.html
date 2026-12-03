@@ -1,339 +1,203 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Zacks | E-commerce Admin Dashboard</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zacks store</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Chart.js for beautiful graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
-    <div class="app">
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-shop"></i>
+        <span>Zacks store</span>
+      </div>
+      
+      <nav class="menu">
+        <a href="#" class="menu-item active" data-target="dashboard">
+          <i class="fa-solid fa-chart-pie"></i> Dashboard
+        </a>
+        <a href="#" class="menu-item" data-target="products">
+          <i class="fa-solid fa-box"></i> Products
+        </a>
+        <a href="#" class="menu-item" data-target="customers">
+          <i class="fa-solid fa-users"></i> Customers
+        </a>
+        <a href="#" class="menu-item" data-target="orders">
+          <i class="fa-solid fa-cart-shopping"></i> Orders
+        </a>
+      </nav>
+    </aside>
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <div class="brand">
-                <div class="brand-icon"><i class="fa-solid fa-bag-shopping"></i></div>
-                <span>ZACKS<span class="brand-light">STORE</span></span>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header>
+        <h1 id="page-title">Dashboard Analysis</h1>
+        <div class="admin-profile">
+          <i class="fa-solid fa-user-circle"></i> Admin
+        </div>
+      </header>
+
+      <!-- 1. DASHBOARD PAGE (ANALYTICS) -->
+      <section id="dashboard-page" class="page active">
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon bg-blue"><i class="fa-solid fa-dollar-sign"></i></div>
+            <div>
+              <p>Total Revenue</p>
+              <h3>$4,998.97</h3>
             </div>
-
-            <p class="menu-label">MAIN MENU</p>
-
-            <nav class="navigation">
-                <a href="#dashboard" class="nav-link active" data-section="dashboard">
-                    <i class="fa-solid fa-house"></i>
-                    <span>Dashboard</span>
-                </a>
-
-                <a href="#products" class="nav-link" data-section="products">
-                    <i class="fa-solid fa-box"></i>
-                    <span>Products</span>
-                </a>
-
-                <a href="#orders" class="nav-link" data-section="orders">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                    <span>Orders</span>
-                </a>
-
-                <a href="#customers" class="nav-link" data-section="customers">
-                    <i class="fa-solid fa-users"></i>
-                    <span>Customers</span>
-                </a>
-            </nav>
-
-            <div class="sidebar-bottom">
-                <div class="admin-profile">
-                    <div class="avatar">Z</div>
-                    <div>
-                        <h4>Admin User</h4>
-                        <p>Administrator</p>
-                    </div>
-                    <i class="fa-solid fa-ellipsis"></i>
-                </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-green"><i class="fa-solid fa-bag-shopping"></i></div>
+            <div>
+              <p>Total Orders</p>
+              <h3>4</h3>
             </div>
-        </aside>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-purple"><i class="fa-solid fa-users"></i></div>
+            <div>
+              <p>Total Customers</p>
+              <h3>3</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-orange"><i class="fa-solid fa-box"></i></div>
+            <div>
+              <p>Total Products</p>
+              <h3>7</h3>
+            </div>
+          </div>
+        </div>
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
+        <!-- Charts -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Revenue Overview</h3>
+            <canvas id="revenueChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Products by Category</h3>
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+      </section>
 
-            <header class="topbar">
-                <div>
-                    <p class="welcome-text">Welcome back, Admin</p>
-                    <h1 id="page-title">Dashboard Overview</h1>
-                </div>
+      <!-- 2. PRODUCTS PAGE -->
+      <section id="products-page" class="page">
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="search-input" placeholder="Search products..." />
+          </div>
+          <button class="btn-primary" id="add-btn">
+            <i class="fa-solid fa-plus"></i> Add New Product
+          </button>
+        </div>
 
-                <div class="topbar-actions">
-                    <div class="date-display">
-                        <i class="fa-regular fa-calendar"></i>
-                        <span id="current-date"></span>
-                    </div>
-                    <button class="notification-btn" aria-label="Notifications">
-                        <i class="fa-regular fa-bell"></i>
-                        <span></span>
-                    </button>
-                    <div class="top-avatar">Z</div>
-                </div>
-            </header>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Product Info</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="product-list"></tbody>
+          </table>
+        </div>
+      </section>
 
-            <!-- DASHBOARD SECTION -->
-            <section class="page-section active" id="dashboard">
+      <!-- 3. CUSTOMERS PAGE -->
+      <section id="customers-page" class="page">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Total Spent</th>
+              </tr>
+            </thead>
+            <tbody id="customer-list"></tbody>
+          </table>
+        </div>
+      </section>
 
-                <div class="section-heading">
-                    <div>
-                        <h2>Dashboard</h2>
-                        <p>Here's what's happening with your store today.</p>
-                    </div>
-                    <button class="primary-btn" id="download-report">
-                        <i class="fa-solid fa-download"></i> Download Report
-                    </button>
-                </div>
+      <!-- 4. ORDERS PAGE -->
+      <section id="orders-page" class="page">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="order-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
 
-                <!-- STATISTICS -->
-                <div class="stats-grid">
-
-                    <div class="stat-card">
-                        <div class="stat-top">
-                            <span>Total Revenue</span>
-                            <div class="stat-icon purple"><i class="fa-solid fa-wallet"></i></div>
-                        </div>
-                        <h2>KSh 248,500</h2>
-                        <p class="positive"><i class="fa-solid fa-arrow-up"></i> 12.8% <span>from last month</span></p>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-top">
-                            <span>Total Orders</span>
-                            <div class="stat-icon blue"><i class="fa-solid fa-bag-shopping"></i></div>
-                        </div>
-                        <h2>1,245</h2>
-                        <p class="positive"><i class="fa-solid fa-arrow-up"></i> 8.2% <span>from last month</span></p>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-top">
-                            <span>Total Products</span>
-                            <div class="stat-icon orange"><i class="fa-solid fa-box-open"></i></div>
-                        </div>
-                        <h2>356</h2>
-                        <p class="neutral"><i class="fa-solid fa-minus"></i> 2.4% <span>from last month</span></p>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-top">
-                            <span>Total Customers</span>
-                            <div class="stat-icon green"><i class="fa-solid fa-users"></i></div>
-                        </div>
-                        <h2>892</h2>
-                        <p class="positive"><i class="fa-solid fa-arrow-up"></i> 14.5% <span>from last month</span></p>
-                    </div>
-
-                </div>
-
-                <!-- LOWER DASHBOARD -->
-                <div class="dashboard-grid">
-
-                    <div class="panel chart-panel">
-                        <div class="panel-heading">
-                            <div>
-                                <h3>Sales Overview</h3>
-                                <p>Your store's sales performance</p>
-                            </div>
-                            <select aria-label="Sales period">
-                                <option>This week</option>
-                                <option>This month</option>
-                                <option>This year</option>
-                            </select>
-                        </div>
-
-                        <div class="chart">
-                            <div class="chart-y-labels">
-                                <span>50k</span>
-                                <span>40k</span>
-                                <span>30k</span>
-                                <span>20k</span>
-                                <span>10k</span>
-                                <span>0</span>
-                            </div>
-                            <div class="chart-area">
-                                <div class="chart-grid-lines">
-                                    <span></span><span></span><span></span>
-                                    <span></span><span></span><span></span>
-                                </div>
-                                <svg viewBox="0 0 600 220" preserveAspectRatio="none" class="sales-chart">
-                                    <defs>
-                                        <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
-                                            <stop offset="0%" stop-color="#16a36a" stop-opacity=".25"/>
-                                            <stop offset="100%" stop-color="#16a36a" stop-opacity="0"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <path d="M0 170 C40 150 55 165 90 130 S150 145 180 105 S235 125 270 85 S330 115 360 65 S420 95 450 55 S510 75 540 35 S575 55 600 20 L600 220 L0 220 Z" fill="url(#chartFill)"/>
-                                    <path d="M0 170 C40 150 55 165 90 130 S150 145 180 105 S235 125 270 85 S330 115 360 65 S420 95 450 55 S510 75 540 35 S575 55 600 20" fill="none" stroke="#16a36a" stroke-width="3" vector-effect="non-scaling-stroke"/>
-                                </svg>
-                                <div class="chart-x-labels">
-                                    <span>Mon</span><span>Tue</span><span>Wed</span>
-                                    <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="panel">
-                        <div class="panel-heading">
-                            <div>
-                                <h3>Top Products</h3>
-                                <p>Best selling products</p>
-                            </div>
-                            <a href="#products" class="view-link" data-section="products">View all</a>
-                        </div>
-
-                        <div class="top-product">
-                            <div class="product-placeholder purple-bg"><i class="fa-solid fa-headphones"></i></div>
-                            <div class="product-info"><h4>Wireless Headphones</h4><p>Electronics</p></div>
-                            <strong>KSh 4,500</strong>
-                        </div>
-                        <div class="top-product">
-                            <div class="product-placeholder blue-bg"><i class="fa-solid fa-clock"></i></div>
-                            <div class="product-info"><h4>Smart Watch</h4><p>Accessories</p></div>
-                            <strong>KSh 3,200</strong>
-                        </div>
-                        <div class="top-product">
-                            <div class="product-placeholder orange-bg"><i class="fa-solid fa-shoe-prints"></i></div>
-                            <div class="product-info"><h4>Running Sneakers</h4><p>Fashion</p></div>
-                            <strong>KSh 5,800</strong>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- RECENT ORDERS -->
-                <div class="panel recent-panel">
-                    <div class="panel-heading">
-                        <div>
-                            <h3>Recent Orders</h3>
-                            <p>Latest customer orders</p>
-                        </div>
-                        <a href="#orders" class="view-link" data-section="orders">View all orders</a>
-                    </div>
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Order ID</th>
-                                    <th>Customer</th>
-                                    <th>Date</th>
-                                    <th>Amount</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>#ORD-1001</td><td>John Kamau</td><td>Dec 01, 2026</td><td>KSh 4,500</td><td><span class="status delivered">Delivered</span></td></tr>
-                                <tr><td>#ORD-1002</td><td>Mary Wanjiku</td><td>Dec 01, 2026</td><td>KSh 3,200</td><td><span class="status pending">Pending</span></td></tr>
-                                <tr><td>#ORD-1003</td><td>David Otieno</td><td>Nov 30, 2026</td><td>KSh 5,800</td><td><span class="status processing">Processing</span></td></tr>
-                                <tr><td>#ORD-1004</td><td>Grace Achieng</td><td>Nov 29, 2026</td><td>KSh 2,400</td><td><span class="status delivered">Delivered</span></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-            </section>
-
-            <!-- PRODUCTS SECTION -->
-            <section class="page-section" id="products">
-                <div class="section-heading">
-                    <div><h2>Products</h2><p>Manage your store products.</p></div>
-                    <button class="primary-btn"><i class="fa-solid fa-plus"></i> Add Product</button>
-                </div>
-                <div class="panel">
-                    <div class="table-tools">
-                        <input type="search" class="table-search" placeholder="Search products..." data-search="products-table">
-                        <select class="table-filter" data-filter="products-table" aria-label="Filter products">
-                            <option value="all">All categories</option>
-                            <option value="Electronics">Electronics</option>
-                            <option value="Fashion">Fashion</option>
-                            <option value="Accessories">Accessories</option>
-                        </select>
-                    </div>
-                    <div class="table-wrap">
-                        <table id="products-table">
-                            <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead>
-                            <tbody>
-                                <tr><td>Wireless Headphones</td><td>Electronics</td><td>KSh 4,500</td><td>45</td><td><span class="status delivered">In Stock</span></td></tr>
-                                <tr><td>Smart Watch</td><td>Accessories</td><td>KSh 3,200</td><td>28</td><td><span class="status delivered">In Stock</span></td></tr>
-                                <tr><td>Running Sneakers</td><td>Fashion</td><td>KSh 5,800</td><td>0</td><td><span class="status cancelled">Out of Stock</span></td></tr>
-                                <tr><td>Bluetooth Speaker</td><td>Electronics</td><td>KSh 2,400</td><td>12</td><td><span class="status delivered">In Stock</span></td></tr>
-                                <tr><td>Leather Backpack</td><td>Fashion</td><td>KSh 3,900</td><td>6</td><td><span class="status pending">Low Stock</span></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ORDERS SECTION -->
-            <section class="page-section" id="orders">
-                <div class="section-heading">
-                    <div><h2>Orders</h2><p>Track and manage customer orders.</p></div>
-                </div>
-                <div class="panel">
-                    <div class="table-tools">
-                        <input type="search" class="table-search" placeholder="Search orders..." data-search="orders-table">
-                        <select class="table-filter" data-filter="orders-table" aria-label="Filter orders">
-                            <option value="all">All statuses</option>
-                            <option value="Delivered">Delivered</option>
-                            <option value="Pending">Pending</option>
-                            <option value="Processing">Processing</option>
-                        </select>
-                    </div>
-                    <div class="table-wrap">
-                        <table id="orders-table">
-                            <thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
-                            <tbody>
-                                <tr><td>#ORD-1001</td><td>John Kamau</td><td>Dec 01, 2026</td><td>KSh 4,500</td><td><span class="status delivered">Delivered</span></td></tr>
-                                <tr><td>#ORD-1002</td><td>Mary Wanjiku</td><td>Dec 01, 2026</td><td>KSh 3,200</td><td><span class="status pending">Pending</span></td></tr>
-                                <tr><td>#ORD-1003</td><td>David Otieno</td><td>Nov 30, 2026</td><td>KSh 5,800</td><td><span class="status processing">Processing</span></td></tr>
-                                <tr><td>#ORD-1004</td><td>Grace Achieng</td><td>Nov 29, 2026</td><td>KSh 2,400</td><td><span class="status delivered">Delivered</span></td></tr>
-                                <tr><td>#ORD-1005</td><td>Peter Mwangi</td><td>Nov 28, 2026</td><td>KSh 1,900</td><td><span class="status cancelled">Cancelled</span></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- CUSTOMERS SECTION -->
-            <section class="page-section" id="customers">
-                <div class="section-heading">
-                    <div><h2>Customers</h2><p>View and manage your customers.</p></div>
-                </div>
-                <div class="panel">
-                    <div class="table-tools">
-                        <input type="search" class="table-search" placeholder="Search customers..." data-search="customers-table">
-                    </div>
-                    <div class="table-wrap">
-                        <table id="customers-table">
-                            <thead><tr><th>Customer</th><th>Email</th><th>Location</th><th>Orders</th><th>Total Spent</th></tr></thead>
-                            <tbody>
-                                <tr><td>moha</td><td>john@example.com</td><td>Nairobi</td><td>8</td><td>KSh 24,500</td></tr>
-                                <tr><td>apdize</td><td>mary@example.com</td><td>Thika</td><td>5</td><td>KSh 16,200</td></tr>
-                                <tr><td>mr ruto</td><td>david@example.com</td><td>Kisumu</td><td>4</td><td>KSh 12,800</td></tr>
-                                <tr><td>Raila odinga</td><td>grace@example.com</td><td>Mombasa</td><td>6</td><td>KSh 19,400</td></tr>
-                                <tr><td>issack</td><td>peter@example.com</td><td>Nakuru</td><td>2</td><td>KSh 5,600</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <footer class="footer">
-                <p>© 2026 Zacks Store. All rights reserved.</p>
-                <p>Admin Dashboard</p>
-            </footer>
-
-        </main>
+  <!-- MODAL FOR PRODUCTS -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Product</h2>
+        <button id="close-modal"><i class="fa-solid fa-times"></i></button>
+      </div>
+      
+      <form id="product-form">
+        <input type="hidden" id="product-id" />
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" id="product-name" required placeholder="e.g. iPhone 14" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="product-category" required placeholder="e.g. Electronics" />
+          </div>
+          <div class="form-group">
+            <label>Price ($)</label>
+            <input type="number" id="product-price" step="0.01" required placeholder="0.00" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Stock Quantity</label>
+            <input type="number" id="product-stock" required placeholder="0" />
+          </div>
+          <div class="form-group">
+            <label>Image URL</label>
+            <input type="url" id="product-image" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="cancel-btn">Cancel</button>
+          <button type="submit" class="btn-primary">Save Product</button>
+        </div>
+      </form>
     </div>
+  </div>
 
-    <script src="js/script.js"></script>
+  <script src="./js/script.js"></script>
 </body>
 </html>
